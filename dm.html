@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YOUR_AGENCY_NAME | Digital Marketing & Product Growth</title>
+  <meta name="description" content="A digital marketing company landing page showcasing multiple products and lead generation offers, including School Dynamics by MTA." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1a2e;
+      --panel2:#0d1729;
+      --text:#eaf0ff;
+      --muted:#9fb0cc;
+      --line:rgba(255,255,255,.12);
+      --accent:#4da3ff;
+      --accent2:#7c5cff;
+      --ok:#2fd47f;
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius:16px;
+      --max:1120px;
+      --font: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 10% 10%, rgba(77,163,255,.18), transparent 60%),
+        radial-gradient(850px 600px at 90% 15%, rgba(124,92,255,.16), transparent 55%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px;}
+    section{padding:26px 0}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(11,18,32,.72);
+      backdrop-filter: saturate(160%) blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:850; letter-spacing:.2px;
+      min-width: 240px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 14px 28px rgba(77,163,255,.25);
+    }
+    .navlinks{
+      display:flex; align-items:center; justify-content:flex-end;
+      gap:10px; flex-wrap:wrap;
+      color:var(--muted); font-weight:750;
+    }
+    .navlinks a{padding:8px 10px; border-radius:12px;}
+    .navlinks a:hover{background:rgba(255,255,255,.06); color:var(--text);}
+
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:850;
+      cursor:pointer;
+      transition: transform .06s ease, background .18s ease, filter .18s ease, border-color .18s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.22)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{
+      border:none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 18px 38px rgba(77,163,255,.22);
+    }
+    .btn.primary:hover{filter:brightness(1.06)}
+    .btn.small{padding:9px 12px; font-weight:850}
+    .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,.18)}
+
+    /* Hero */
+    .hero{padding:56px 0 20px}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--muted);
+      font-weight:850;
+      width:fit-content;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4.2vw, 48px);
+      line-height:1.08;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size: clamp(15px, 1.5vw, 18px);
+      max-width: 62ch;
+    }
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .mini{margin-top:12px; color:var(--muted); font-size:13px}
+
+    .heroSide{
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .mock{
+      height:220px;
+      border-radius:14px;
+      border:1px dashed rgba(255,255,255,.22);
+      background:
+        radial-gradient(520px 260px at 25% 25%, rgba(77,163,255,.18), transparent 55%),
+        radial-gradient(520px 260px at 70% 65%, rgba(124,92,255,.16), transparent 55%),
+        rgba(255,255,255,.04);
+      display:flex; align-items:center; justify-content:center;
+      padding:14px;
+      text-align:center;
+      color:rgba(255,255,255,.78);
+      font-weight:850;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+    }
+    .stat{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .stat b{display:block; font-size:15px}
+    .stat span{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+
+    /* Section headings */
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; margin-bottom:12px;
+    }
+    .sectionTitle h2{
+      margin:0;
+      font-size: clamp(20px, 2.4vw, 28px);
+      letter-spacing:-.3px;
+    }
+    .sectionTitle p{margin:0; color:var(--muted); max-width: 72ch;}
+
+    /* Products grid */
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .product{
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height: 250px;
+    }
+    .badgeRow{display:flex; gap:8px; flex-wrap:wrap}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      font-size:12px;
+      color:var(--muted);
+      font-weight:800;
+    }
+    .badge.ok{border-color: rgba(47,212,127,.25); background: rgba(47,212,127,.10); color: rgba(220,255,236,.92);}
+    .product h3{margin:0; font-size:16px}
+    .product p{margin:0; color:var(--muted); font-size:14px}
+    .product .actions{margin-top:auto; display:flex; gap:10px; flex-wrap:wrap}
+
+    /* Services / process */
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .feature{
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .icon{
+      width:42px; height:42px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(77,163,255,.14);
+      border:1px solid rgba(77,163,255,.25);
+      font-weight:900;
+      margin-bottom:10px;
+    }
+    .feature h3{margin:0 0 6px; font-size:16px}
+    .feature p{margin:0; color:var(--muted); font-size:14px}
+
+    /* Contact */
+    .contactGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .form{padding:16px}
+    label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.18);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .fine{color:var(--muted); font-size:12px; margin-top:10px}
+    .pillRow{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-start}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* Footer */
+    footer{
+      padding:24px 0 40px;
+      border-top:1px solid var(--line);
+      margin-top:18px;
+      color:var(--muted);
+    }
+    .foot{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+    }
+
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns:1fr}
+      .grid3{grid-template-columns:1fr}
+      .grid2{grid-template-columns:1fr}
+      .contactGrid{grid-template-columns:1fr}
+      .stats{grid-template-columns: repeat(3, 1fr)}
+    }
+    @media (max-width: 520px){
+      .stats{grid-template-columns:1fr}
+      .nav{flex-direction:column; align-items:flex-start}
+      .navlinks{justify-content:flex-start}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- CONFIG (replace these values) -->
+  <script>
+    const AGENCY_NAME = "YOUR_AGENCY_NAME";
+    const AGENCY_PHONE_E164 = "256700000000"; // format: 2567XXXXXXXX (no +)
+    const AGENCY_EMAIL = "hello@youragency.co.ug";
+    const AGENCY_LOCATION = "Kampala, Uganda";
+
+    // Official link(s) for School Dynamics by MTA (replace)
+    const SCHOOL_DYNAMICS_URL = "https://OFFICIAL_MTA_URL_HERE"; // put the real one
+
+    // UTM tracking for outbound links
+    const UTM_SOURCE = "youragency";
+    const UTM_MEDIUM = "landingpage";
+    const UTM_CAMPAIGN = "product_leads";
+
+    // WhatsApp receiver (your agency or a sales line)
+    const WHATSAPP_RECEIVER_E164 = AGENCY_PHONE_E164;
+
+    function withUtm(url, campaign = UTM_CAMPAIGN){
+      const hasQ = url.includes("?");
+      const sep = hasQ ? "&" : "?";
+      return `${url}${sep}utm_source=${encodeURIComponent(UTM_SOURCE)}&utm_medium=${encodeURIComponent(UTM_MEDIUM)}&utm_campaign=${encodeURIComponent(campaign)}`;
+    }
+    function waLink(message){
+      return `https://wa.me/${WHATSAPP_RECEIVER_E164}?text=${encodeURIComponent(message)}`;
+    }
+    function setText(id, text){
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+    function setHref(id, href){
+      const el = document.getElementById(id);
+      if (el) el.href = href;
+    }
+  </script>
+
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Agency landing page">
+          <span class="logo" aria-hidden="true"></span>
+          <span id="agencyNameTop">YOUR_AGENCY_NAME</span>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary">
+          <a href="#products">Products</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+          <a class="btn primary small" href="#contact">Get a Quote</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="heroGrid">
+          <div>
+            <div class="kicker">🚀 Digital Marketing • Lead Generation • Growth Campaigns</div>
+            <h1>
+              We help brands grow with
+              <span style="background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;">
+                high-converting marketing
+              </span>
+              and quality leads.
+            </h1>
+
+            <p class="sub">
+              <b id="agencyNameInline">YOUR_AGENCY_NAME</b> partners with product companies and service providers to market multiple solutions —
+              from education systems to business software, websites, and campaigns. Choose what you need and request a demo or quote today.
+            </p>
+
+            <div class="ctaRow">
+              <a class="btn primary" href="#products">Explore Products</a>
+              <a class="btn ghost" href="#contact">Request a Quote</a>
+              <a class="btn" href="#services">See Our Services</a>
+            </div>
+
+            <p class="mini">✔ Strategy • ✔ Creative • ✔ Ads • ✔ Landing pages • ✔ Conversion tracking</p>
+          </div>
+
+          <div class="card heroSide">
+            <div class="mock">
+              Replace with your agency banner / portfolio<br />
+              <span style="font-weight:650; opacity:.75">Logos • Results • Case studies</span>
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <b>Lead Capture</b>
+                <span>Forms + WhatsApp CTAs</span>
+              </div>
+              <div class="stat">
+                <b>Performance Ads</b>
+                <span>Meta + Google campaigns</span>
+              </div>
+              <div class="stat">
+                <b>Reporting</b>
+                <span>Tracking + dashboards</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>Products & offers we market</h2>
+          <p>Pick the solution you’re interested in. We’ll connect you to the right product team and support the sales process.</p>
+        </div>
+
+        <div class="grid3">
+          <!-- Product 1: School Dynamics -->
+          <div class="product card">
+            <div class="badgeRow">
+              <span class="badge ok">Featured</span>
+              <span class="badge">Education</span>
+              <span class="badge">Partner</span>
+            </div>
+            <h3>School Dynamics by MTA</h3>
+            <p>School management system for fees, exams, attendance, reports, records, and communication.</p>
+            <div class="actions">
+              <a class="btn" id="sdLearn" href="#" target="_blank" rel="noopener">Learn More</a>
+              <button class="btn primary" type="button" onclick="selectProduct('School Dynamics by MTA')">Request Demo</button>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="product card">
+            <div class="badgeRow">
+              <span class="badge">Business</span>
+              <span class="badge">Software</span>
+            </div>
+            <h3>POS & Inventory System</h3>
+            <p>Sales, stock, invoicing, and reporting for retail shops, pharmacies, and supermarkets.</p>
+            <div class="actions">
+              <a class="btn" href="#contact" onclick="selectProduct('POS & Inventory System')">Get Quote</a>
+              <button class="btn primary" type="button" onclick="selectProduct('POS & Inventory System')">Request Demo</button>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="product card">
+            <div class="badgeRow">
+              <span class="badge">Web</span>
+              <span class="badge">Branding</span>
+            </div>
+            <h3>Website & Landing Page Package</h3>
+            <p>Professional websites that convert: design, copywriting, mobile optimization, and analytics.</p>
+            <div class="actions">
+              <a class="btn" href="#contact" onclick="selectProduct('Website & Landing Page Package')">Get Quote</a>
+              <button class="btn primary" type="button" onclick="selectProduct('Website & Landing Page Package')">Start Project</button>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="product card">
+            <div class="badgeRow">
+              <span class="badge">Marketing</span>
+              <span class="badge">Ads</span>
+            </div>
+            <h3>Social Media & Ads Management</h3>
+            <p>Content planning, creatives, Meta/Google ads, and weekly performance reporting.</p>
+            <div class="actions">
+              <a class="btn" href="#contact" onclick="selectProduct('Social Media & Ads Management')">Get Quote</a>
+              <button class="btn primary" type="button" onclick="selectProduct('Social Media & Ads Management')">Talk to Us</button>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="product card">
+            <div class="badgeRow">
+              <span class="badge">SEO</span>
+              <span class="badge">Growth</span>
+            </div>
+            <h3>SEO & Google Business Profile</h3>
+            <p>Rank locally, improve visibility, and get more calls and visits from Google search.</p>
+            <div class="actions">
+              <a class="btn" href="#contact" onclick="selectProduct('SEO & Google Business Profile')">Get Quote</a>
+              <button class="btn primary" type="button" onclick="selectProduct('SEO & Google Business Profile')">Request Audit</button>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="product card">
+            <div class="badgeRow">
+              <span class="badge">Other</span>
+              <span class="badge">Custom</span>
+            </div>
+            <h3>Custom Campaign / Product Marketing</h3>
+            <p>Tell us what you want to sell. We’ll build a funnel: landing page + ads + follow-up.</p>
+            <div class="actions">
+              <a class="btn" href="#contact" onclick="selectProduct('Custom Campaign / Product Marketing')">Get Quote</a>
+              <button class="btn primary" type="button" onclick="selectProduct('Custom Campaign / Product Marketing')">Start</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="mini">Tip: Replace these product cards with your real offers. Keep 6–9 cards maximum for clarity.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>What we do</h2>
+          <p>We create marketing systems that generate leads consistently, not just “posts”.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="feature card">
+            <div class="icon">🎯</div>
+            <h3>Strategy & Positioning</h3>
+            <p>We define audience, messaging, and the offer so campaigns attract the right people.</p>
+          </div>
+
+          <div class="feature card">
+            <div class="icon">🧩</div>
+            <h3>Landing Pages & Funnels</h3>
+            <p>Fast pages built for conversion: CTA, forms, WhatsApp, and follow-up sequences.</p>
+          </div>
+
+          <div class="feature card">
+            <div class="icon">📢</div>
+            <h3>Performance Ads</h3>
+            <p>Meta + Google ads optimized for leads, calls, and conversions with proper tracking.</p>
+          </div>
+
+          <div class="feature card">
+            <div class="icon">📈</div>
+            <h3>Reporting & Optimization</h3>
+            <p>Weekly insights: what’s working, what’s not, and how we improve results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>How we work</h2>
+          <p>Clear steps from discovery to delivery, with measurable results.</p>
+        </div>
+
+        <div class="grid3">
+          <div class="feature card">
+            <div class="icon">1</div>
+            <h3>Discovery</h3>
+            <p>We learn your product, market, pricing, and goals to shape the best campaign.</p>
+          </div>
+          <div class="feature card">
+            <div class="icon">2</div>
+            <h3>Build & Launch</h3>
+            <p>We create creatives + landing page + tracking, then launch ads and outreach.</p>
+          </div>
+          <div class="feature card">
+            <div class="icon">3</div>
+            <h3>Optimize</h3>
+            <p>We analyze performance, improve conversion, and scale what works.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>Request a demo / quote</h2>
+          <p>Choose the product you want and we’ll respond quickly. You can also chat on WhatsApp.</p>
+        </div>
+
+        <div class="contactGrid">
+          <div class="card form">
+            <form id="leadForm">
+              <label for="interest">Product / Service of Interest</label>
+              <select id="interest" name="interest" required>
+                <option value="" selected disabled>Select...</option>
+                <option>School Dynamics by MTA</option>
+                <option>POS & Inventory System</option>
+                <option>Website & Landing Page Package</option>
+                <option>Social Media & Ads Management</option>
+                <option>SEO & Google Business Profile</option>
+                <option>Custom Campaign / Product Marketing</option>
+              </select>
+
+              <label for="name">Your Name</label>
+              <input id="name" name="name" required placeholder="Your name / role" />
+
+              <label for="org">Company / School / Business</label>
+              <input id="org" name="org" required placeholder="e.g., ABC Schools / ABC Enterprises" />
+
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" required placeholder="e.g., +256 7XX XXX XXX" />
+
+              <label for="location">Location</label>
+              <input id="location" name="location" required placeholder="District / City" />
+
+              <label for="message">Message (optional)</label>
+              <textarea id="message" name="message" placeholder="Tell us what you need, timeline, or budget range."></textarea>
+
+              <div class="ctaRow" style="margin-top:12px;">
+                <button class="btn primary" type="submit">Submit Request</button>
+                <a class="btn" id="btnWhatsApp" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+              </div>
+
+              <p class="fine" id="formStatus">
+                For Wix/Webflow, connect this form to email/Google Sheets. In this HTML version, we generate a WhatsApp message for quick sending.
+              </p>
+            </form>
+          </div>
+
+          <div class="card" style="padding:16px;">
+            <h3 style="margin:0 0 8px;">Contact</h3>
+            <p class="muted" style="margin:0;">
+              Reach us to request demos, pricing, or marketing support for any product in our portfolio.
+            </p>
+
+            <div class="pillRow" style="margin-top:12px;">
+              <span class="pill">📞 <span id="agencyPhone"></span></span>
+              <span class="pill">✉️ <span id="agencyEmail"></span></span>
+              <span class="pill">📍 <span id="agencyLocation"></span></span>
+            </div>
+
+            <div class="card" style="margin-top:14px; padding:14px; background: rgba(255,255,255,.04); box-shadow:none;">
+              <h3 style="margin:0 0 8px; font-size:16px;">School Dynamics (official link)</h3>
+              <p class="muted" style="margin:0 0 10px;">This is one of the products we market. View official resources below.</p>
+              <div class="ctaRow">
+                <a class="btn small" id="sdOfficial" href="#" target="_blank" rel="noopener">Official Website</a>
+                <a class="btn small" href="#products" onclick="selectProduct('School Dynamics by MTA')">Request Demo</a>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <h3 style="margin:0 0 8px;">Social links</h3>
+              <p class="muted" style="margin:0;">Add your agency’s social links (Facebook, Instagram, LinkedIn).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <div class="brand" style="gap:10px;">
+              <span class="logo" aria-hidden="true"></span>
+              <span id="agencyNameBottom">YOUR_AGENCY_NAME</span>
+            </div>
+            <div style="margin-top:8px; max-width:680px;">
+              We market multiple products and services using conversion-focused landing pages, ads, and measurable reporting.
+            </div>
+          </div>
+
+          <div>
+            <div style="font-weight:900; margin-bottom:8px;">Quick links</div>
+            <div class="pillRow">
+              <a class="pill" href="#products">Products</a>
+              <a class="pill" href="#services">Services</a>
+              <a class="pill" href="#process">Process</a>
+              <a class="pill" href="#contact">Contact</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; opacity:.85;">
+          © <span id="year"></span> <span id="agencyNameBottom2"></span>. All rights reserved.
+          <span style="display:block; margin-top:6px;">
+            Privacy: Submitted info is used only to respond to inquiries.
+          </span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Fill agency info in page
+    setText("agencyNameTop", AGENCY_NAME);
+    setText("agencyNameInline", AGENCY_NAME);
+    setText("agencyNameBottom", AGENCY_NAME);
+    setText("agencyNameBottom2", AGENCY_NAME);
+    setText("agencyPhone", "+" + AGENCY_PHONE_E164);
+    setText("agencyEmail", AGENCY_EMAIL);
+    setText("agencyLocation", AGENCY_LOCATION);
+    setText("year", new Date().getFullYear());
+
+    // Wire School Dynamics official link + UTM
+    setHref("sdLearn", withUtm(SCHOOL_DYNAMICS_URL, "school_dynamics_leads"));
+    setHref("sdOfficial", withUtm(SCHOOL_DYNAMICS_URL, "school_dynamics_leads"));
+
+    // Default WhatsApp message
+    const defaultMsg =
+      `Hello ${AGENCY_NAME}, I’m interested in your products/services.\n` +
+      `Product of interest: ____\nName: ____\nBusiness/School: ____\nPhone: ____\nLocation: ____\n` +
+      `Please share details and next steps.`;
+    setHref("btnWhatsApp", waLink(defaultMsg));
+
+    // Select product and jump to form
+    window.selectProduct = function(productName){
+      const sel = document.getElementById("interest");
+      if (sel){
+        // if product exists in dropdown, select it
+        const options = Array.from(sel.options);
+        const match = options.find(o => o.text === productName);
+        if (match) sel.value = productName;
+      }
+      location.hash = "#contact";
+    };
+
+    // Form: create WhatsApp message based on selected interest
+    const form = document.getElementById("leadForm");
+    const status = document.getElementById("formStatus");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const interest = document.getElementById("interest").value.trim();
+      const name = document.getElementById("name").value.trim();
+      const org = document.getElementById("org").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const loc = document.getElementById("location").value.trim();
+      const msg = document.getElementById("message").value.trim();
+
+      const waMsg =
+        `Hello ${AGENCY_NAME}, I’m interested in your offer.\n\n` +
+        `Product/Service: ${interest}\n` +
+        `Name: ${name}\n` +
+        `Business/School: ${org}\n` +
+        `Phone: ${phone}\n` +
+        `Location: ${loc}\n` +
+        (msg ? `Message: ${msg}\n` : "") +
+        `\nPlease share pricing/details and next steps.`;
+
+      const link = waLink(waMsg);
+      setHref("btnWhatsApp", link);
+
+      status.textContent =
+        "Request captured. Click “Chat on WhatsApp” to send your details instantly. (In Wix/Webflow, connect the form to email or Google Sheets.)";
+
+      // Optional: auto-open WhatsApp
+      // window.open(link, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
