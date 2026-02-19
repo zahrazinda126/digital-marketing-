@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Apex Marketting agency | Digital Marketing & Product Growth</title>
+  <title>Peak Element Digital Marketing Agency | Digital Marketing & Product Growth</title>
   <meta name="description" content="A digital marketing company landing page showcasing multiple products and lead generation offers, including School Dynamics by MTA." />
 
   <style>
@@ -55,7 +55,7 @@
       z-index:0;
     }
     a{color:inherit; text-decoration:none}
-    .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;position:relative;z-index:1;width:100%}
+    .wrap{width:100%;max-width:100%;margin:0 auto;padding:0 24px;position:relative;z-index:1}
     section{padding:48px 0;position:relative;z-index:1;width:100%}
     .card{
       background:var(--surface);
@@ -72,13 +72,16 @@
     /* Header */
     header{
       position:fixed; top:0; left:0; right:0; z-index:100;
-      background:rgba(13,13,13,0.85);
+      width:100%;
+      background:rgba(13,13,13,0.95);
       backdrop-filter:blur(20px);
       border-bottom:1px solid var(--border);
     }
     .nav{
       display:flex; align-items:center; justify-content:space-between;
-      gap:20px; padding:16px 0;
+      gap:20px; padding:16px 24px;
+      max-width:100%;
+      width:100%;
     }
     .brand{
       display:flex; align-items:center; gap:12px;
@@ -143,12 +146,14 @@
     .hero{
       padding:140px 0 60px;
       position:relative;
+      width:100%;
     }
     .heroGrid{
       display:grid;
       grid-template-columns:1.2fr 0.8fr;
       gap:48px;
       align-items:center;
+      width:100%;
     }
     .kicker{
       display:inline-flex; align-items:center; gap:10px;
@@ -172,10 +177,8 @@
       letter-spacing:-2px;
     }
     h1 .highlight{
-      background:linear-gradient(135deg, var(--accent), var(--secondary));
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent;
+      color:var(--accent);
+      font-weight:800;
     }
     .sub{
       margin:0 0 32px;
@@ -401,13 +404,13 @@
 <body>
   <!-- CONFIG (replace these values) -->
   <script>
-    const AGENCY_NAME = "Apex Marketting agency";
+    const AGENCY_NAME = "Peak Element Digital Marketing Agency";
     const AGENCY_PHONE_E164 = "256700000000"; // format: 2567XXXXXXXX (no +)
     const AGENCY_EMAIL = "hello@youragency.co.ug";
     const AGENCY_LOCATION = "Kampala, Uganda";
 
     // Official link(s) for School Dynamics by MTA (replace)
-    const SCHOOL_DYNAMICS_URL = "https://OFFICIAL_MTA_URL_HERE"; // put the real one
+    const SCHOOL_DYNAMICS_URL = "https://schooldynamics.cloud/"; // put the real one
 
     // UTM tracking for outbound links
     const UTM_SOURCE = "youragency";
@@ -439,8 +442,8 @@
     <div class="wrap">
       <div class="nav">
         <a class="brand" href="#top" aria-label="Agency landing page">
-          <span class="logo" aria-hidden="true">A</span>
-          <span id="agencyNameTop">Apex Marketting agency</span>
+          <span class="logo" aria-hidden="true">P</span>
+          <span id="agencyNameTop">Peak Element Digital Marketing Agency</span>
         </a>
 
         <nav class="navlinks" aria-label="Primary">
@@ -460,20 +463,19 @@
       <div class="wrap">
         <div class="heroGrid">
           <div>
-            <div class="kicker"><span>⚡</span> Digital Marketing That Delivers Results</div>
+            <div class="kicker"><span>🏫</span> Official Marketing Partner - School Dynamics Uganda</div>
             <h1>
               We help brands grow with <span class="highlight">high-converting marketing</span> and quality leads.
             </h1>
 
             <p class="sub">
-              <b id="agencyNameInline">Apex Marketting agency</b> partners with product companies and service providers to market multiple solutions —
-              from education systems to business software, websites, and campaigns. Choose what you need and request a demo or quote today.
+              <b id="agencyNameInline">Peak Element Digital Marketing Agency</b> is proud to partner with <b>School Dynamics by MTA</b> to help schools across Uganda modernize their operations. Request a demo today.
             </p>
 
             <div class="ctaRow">
-              <a class="btn primary" href="#products">Explore Products</a>
-              <a class="btn ghost" href="#contact">Request a Quote</a>
-              <a class="btn" href="#services">See Our Services</a>
+              <a class="btn primary" href="#products">Request Demo</a>
+              <a class="btn ghost" href="#contact">Contact Us</a>
+              <a class="btn" href="#services">Learn More</a>
             </div>
 
             <p class="mini">
@@ -487,23 +489,21 @@
 
           <div class="card heroSide">
             <div class="mock">
-              <div class="placeholder-icon">📊</div>
-              <span>Your Agency Banner</span>
-              <span style="font-size:0.85rem;font-weight:400;color:var(--text-muted)">Logos • Results • Case Studies</span>
+              <img src="home.png" alt="School Dynamics Dashboard Preview" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--border);" />
             </div>
 
             <div class="stats">
               <div class="stat">
-                <b>500+</b>
-                <span>Leads Generated</span>
+                <b>200+</b>
+                <span>Schools</span>
               </div>
               <div class="stat">
-                <b>3x</b>
-                <span>ROI Average</span>
+                <b>50K+</b>
+                <span>Students</span>
               </div>
               <div class="stat">
-                <b>50+</b>
-                <span>Clients Served</span>
+                <b>98%</b>
+                <span>Satisfaction</span>
               </div>
             </div>
           </div>
@@ -515,7 +515,28 @@
     <section id="products">
       <div class="wrap">
         <div class="sectionTitle">
-          <h2>Products & offers we market</h2>
+          <h2>School Management Solution</h2>
+          <p>A comprehensive school management system that streamlines fees, exams, attendance, reports, records, and parent communication.</p>
+        </div>
+
+        <div class="grid3">
+          <div class="product card" style="grid-column: span 3;">
+            <img src="home.png" alt="School Dynamics Dashboard" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px;" />
+            <div class="badgeRow">
+              <span class="badge ok">Featured</span>
+              <span class="badge">Education</span>
+              <span class="badge">#1 School Management</span>
+            </div>
+            <h3>School Dynamics by MTA</h3>
+            <p>Complete school management solution for fees collection, exams management, attendance tracking, reports generation, student records, and parent communication.</p>
+            <div class="actions">
+              <a class="btn" id="sdLearn" href="#" target="_blank" rel="noopener">Visit Website</a>
+              <button class="btn primary" type="button" onclick="selectProduct('School Dynamics by MTA')">Request Demo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
           <p>Pick the solution you’re interested in. We’ll connect you to the right product team and support the sales process.</p>
         </div>
 
@@ -613,7 +634,37 @@
     <section id="services">
       <div class="wrap">
         <div class="sectionTitle">
-          <h2>What we do</h2>
+          <h2>Why Choose School Dynamics</h2>
+          <p>We're dedicated to helping schools modernize their operations with our comprehensive management solution.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="feature card">
+            <div class="icon">🎓</div>
+            <h3>Complete School Management</h3>
+            <p>All-in-one platform for fees, exams, attendance, reports, and student records management.</p>
+          </div>
+
+          <div class="feature card">
+            <div class="icon">📱</div>
+            <h3>Parent Communication</h3>
+            <p>Keep parents informed with automated SMS alerts and real-time updates on student progress.</p>
+          </div>
+
+          <div class="feature card">
+            <div class="icon">💰</div>
+            <h3>Fees Management</h3>
+            <p>Streamlined fee collection with payment tracking, receipts, and financial reporting.</p>
+          </div>
+
+          <div class="feature card">
+            <div class="icon">🔒</div>
+            <h3>Secure & Reliable</h3>
+            <p>Your data is safe with cloud-based storage and regular backups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
           <p>We create marketing systems that generate leads consistently, not just “posts”.</p>
         </div>
 
@@ -649,25 +700,25 @@
     <section id="process">
       <div class="wrap">
         <div class="sectionTitle">
-          <h2>How we work</h2>
-          <p>Clear steps from discovery to delivery, with measurable results.</p>
+          <h2>How It Works</h2>
+          <p>Getting started with School Dynamics is simple.</p>
         </div>
 
         <div class="grid3">
           <div class="feature card">
             <div class="icon">1</div>
-            <h3>Discovery</h3>
-            <p>We learn your product, market, pricing, and goals to shape the best campaign.</p>
+            <h3>Request Demo</h3>
+            <p>Fill out the form or WhatsApp us. We'll schedule a personalized demo for your school.</p>
           </div>
           <div class="feature card">
             <div class="icon">2</div>
-            <h3>Build & Launch</h3>
-            <p>We create creatives + landing page + tracking, then launch ads and outreach.</p>
+            <h3>See the System</h3>
+            <p>Our team will walk you through all features tailored to your school's needs.</p>
           </div>
           <div class="feature card">
             <div class="icon">3</div>
-            <h3>Optimize</h3>
-            <p>We analyze performance, improve conversion, and scale what works.</p>
+            <h3>Get Started</h3>
+            <p>Ready to go? We'll help you set up and train your staff quickly.</p>
           </div>
         </div>
       </div>
@@ -687,12 +738,9 @@
               <label for="interest">Product / Service of Interest</label>
               <select id="interest" name="interest" required>
                 <option value="" selected disabled>Select...</option>
-                <option>School Dynamics by MTA</option>
-                <option>POS & Inventory System</option>
-                <option>Website & Landing Page Package</option>
-                <option>Social Media & Ads Management</option>
-                <option>SEO & Google Business Profile</option>
-                <option>Custom Campaign / Product Marketing</option>
+                <option>School Dynamics by MTA - Demo Request</option>
+                <option>School Dynamics by MTA - Pricing Inquiry</option>
+                <option>School Dynamics by MTA - Partnership</option>
               </select>
 
               <label for="name">Your Name</label>
@@ -756,8 +804,8 @@
         <div class="foot">
           <div>
             <div class="brand" style="gap:10px;">
-              <span class="logo" aria-hidden="true">A</span>
-              <span id="agencyNameBottom">Apex Marketting agency</span>
+              <span class="logo" aria-hidden="true">P</span>
+              <span id="agencyNameBottom">Peak Element Digital Marketing Agency</span>
             </div>
             <div style="margin-top:8px; max-width:680px;">
               We market multiple products and services using conversion-focused landing pages, ads, and measurable reporting.
