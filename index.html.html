@@ -7,283 +7,393 @@
   <meta name="description" content="A digital marketing company landing page showcasing multiple products and lead generation offers, including School Dynamics by MTA." />
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap');
     :root{
-      --bg:#0b1220;
-      --panel:#0f1a2e;
-      --panel2:#0d1729;
-      --text:#eaf0ff;
-      --muted:#9fb0cc;
-      --line:rgba(255,255,255,.12);
-      --accent:#4da3ff;
-      --accent2:#7c5cff;
-      --ok:#2fd47f;
-      --shadow: 0 18px 45px rgba(0,0,0,.35);
-      --radius:16px;
-      --max:1120px;
-      --font: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --bg:#0d0d0d;
+      --bg-alt:#141414;
+      --surface:#1a1a1a;
+      --surface-raised:#222222;
+      --text:#f5f5f5;
+      --text-dim:#888888;
+      --text-muted:#666666;
+      --border:#333333;
+      --accent:#ff6b35;
+      --accent-hover:#ff8c5a;
+      --accent-glow:rgba(255,107,53,0.3);
+      --secondary:#00d4aa;
+      --shadow:0 8px 32px rgba(0,0,0,0.4);
+      --radius-sm:6px;
+      --radius:12px;
+      --radius-lg:20px;
+      --max:1200px;
+      --font:'Outfit', sans-serif;
+      --font-mono:'Space Mono', monospace;
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+    *{box-sizing:border-box; margin:0; padding:0}
+    html{scroll-behavior:smooth; overflow-x:hidden}
     body{
-      margin:0;
+      width:100%;
+      max-width:100vw;
       font-family:var(--font);
       color:var(--text);
-      background:
-        radial-gradient(900px 600px at 10% 10%, rgba(77,163,255,.18), transparent 60%),
-        radial-gradient(850px 600px at 90% 15%, rgba(124,92,255,.16), transparent 55%),
-        var(--bg);
-      line-height:1.55;
+      background-color:var(--bg);
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255,107,53,0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(0,212,170,0.08), transparent);
+      background-attachment:fixed;
+      background-size:cover;
+      line-height:1.6;
+      min-height:100vh;
+    }
+    body::before{
+      content:'';
+      position:fixed;
+      top:0;left:0;right:0;bottom:0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity:0.03;
+      pointer-events:none;
+      z-index:0;
     }
     a{color:inherit; text-decoration:none}
-    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px;}
-    section{padding:26px 0}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;position:relative;z-index:1;width:100%}
+    section{padding:48px 0;position:relative;z-index:1;width:100%}
     .card{
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      border:1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow);
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 48px rgba(0,0,0,0.5);
     }
 
     /* Header */
     header{
-      position:sticky; top:0; z-index:50;
-      background: rgba(11,18,32,.72);
-      backdrop-filter: saturate(160%) blur(10px);
-      border-bottom:1px solid var(--line);
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      background:rgba(13,13,13,0.85);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
     }
     .nav{
       display:flex; align-items:center; justify-content:space-between;
-      gap:14px; padding:14px 0;
+      gap:20px; padding:16px 0;
     }
     .brand{
-      display:flex; align-items:center; gap:10px;
-      font-weight:850; letter-spacing:.2px;
-      min-width: 240px;
+      display:flex; align-items:center; gap:12px;
+      font-weight:800; letter-spacing:-0.5px;
+      font-size:1.25rem;
     }
     .logo{
-      width:34px; height:34px; border-radius:10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      box-shadow: 0 14px 28px rgba(77,163,255,.25);
+      width:40px; height:40px; border-radius:var(--radius-sm);
+      background:linear-gradient(135deg, var(--accent), #ff8c5a);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-mono); font-weight:700; font-size:1.1rem;
+      box-shadow:0 4px 16px var(--accent-glow);
     }
     .navlinks{
       display:flex; align-items:center; justify-content:flex-end;
-      gap:10px; flex-wrap:wrap;
-      color:var(--muted); font-weight:750;
+      gap:8px; flex-wrap:wrap;
+      font-weight:600;
     }
-    .navlinks a{padding:8px 10px; border-radius:12px;}
-    .navlinks a:hover{background:rgba(255,255,255,.06); color:var(--text);}
+    .navlinks a{
+      padding:10px 16px; border-radius:var(--radius-sm);
+      color:var(--text-dim); transition:all 0.2s ease;
+      font-size:0.95rem;
+    }
+    .navlinks a:hover{color:var(--text); background:rgba(255,255,255,0.05)}
 
     /* Buttons */
     .btn{
       display:inline-flex; align-items:center; justify-content:center;
-      padding:11px 14px;
-      border-radius:12px;
-      border:1px solid rgba(255,255,255,.16);
-      background: rgba(255,255,255,.06);
+      padding:12px 24px;
+      border-radius:var(--radius-sm);
+      border:1px solid var(--border);
+      background:var(--surface);
       color:var(--text);
-      font-weight:850;
+      font-weight:600;
+      font-size:0.95rem;
       cursor:pointer;
-      transition: transform .06s ease, background .18s ease, filter .18s ease, border-color .18s ease;
+      transition:all 0.2s ease;
       white-space:nowrap;
     }
-    .btn:hover{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.22)}
-    .btn:active{transform:translateY(1px)}
+    .btn:hover{
+      background:var(--surface-raised);
+      border-color:var(--text-dim);
+      transform:translateY(-2px);
+    }
+    .btn:active{transform:translateY(0)}
     .btn.primary{
       border:none;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      box-shadow: 0 18px 38px rgba(77,163,255,.22);
+      background:linear-gradient(135deg, var(--accent), #ff8c5a);
+      box-shadow:0 4px 20px var(--accent-glow);
+      color:#000;
+      font-weight:700;
     }
-    .btn.primary:hover{filter:brightness(1.06)}
-    .btn.small{padding:9px 12px; font-weight:850}
-    .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,.18)}
+    .btn.primary:hover{
+      background:linear-gradient(135deg, var(--accent-hover), #ffa070);
+      box-shadow:0 8px 30px var(--accent-glow);
+    }
+    .btn.small{padding:8px 16px; font-size:0.85rem}
+    .btn.ghost{background:transparent; border-color:transparent}
+    .btn.ghost:hover{background:rgba(255,255,255,0.05)}
 
     /* Hero */
-    .hero{padding:56px 0 20px}
+    .hero{
+      padding:140px 0 60px;
+      position:relative;
+    }
     .heroGrid{
       display:grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap:18px;
-      align-items:stretch;
+      grid-template-columns:1.2fr 0.8fr;
+      gap:48px;
+      align-items:center;
     }
     .kicker{
       display:inline-flex; align-items:center; gap:10px;
-      padding:8px 12px;
+      padding:8px 16px;
       border-radius:999px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.06);
-      color:var(--muted);
-      font-weight:850;
+      border:1px solid var(--border);
+      background:rgba(255,107,53,0.1);
+      color:var(--accent);
+      font-weight:600;
+      font-size:0.85rem;
       width:fit-content;
+      margin-bottom:24px;
+      font-family:var(--font-mono);
+      font-size:0.75rem;
     }
     h1{
-      margin:14px 0 10px;
-      font-size: clamp(28px, 4.2vw, 48px);
-      line-height:1.08;
-      letter-spacing:-.6px;
+      margin:0 0 24px;
+      font-size:clamp(2.5rem, 5vw, 4rem);
+      line-height:1.1;
+      font-weight:800;
+      letter-spacing:-2px;
+    }
+    h1 .highlight{
+      background:linear-gradient(135deg, var(--accent), var(--secondary));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
     }
     .sub{
-      margin:0 0 16px;
-      color:var(--muted);
-      font-size: clamp(15px, 1.5vw, 18px);
-      max-width: 62ch;
+      margin:0 0 32px;
+      color:var(--text-dim);
+      font-size:1.15rem;
+      max-width:56ch;
+      line-height:1.7;
     }
-    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
-    .mini{margin-top:12px; color:var(--muted); font-size:13px}
+    .ctaRow{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+    .mini{margin-top:24px; color:var(--text-muted); font-size:0.9rem; display:flex; gap:20px; flex-wrap:wrap}
+    .mini span{display:flex; align-items:center; gap:8px}
+    .mini span::before{content:'✓'; color:var(--secondary)}
 
     .heroSide{
-      padding:16px;
+      padding:32px;
       display:flex;
       flex-direction:column;
-      gap:12px;
+      gap:20px;
+      background:linear-gradient(180deg, var(--surface), var(--bg-alt));
+      position:relative;
+      overflow:hidden;
+    }
+    .heroSide::before{
+      content:'';
+      position:absolute;
+      top:-50%;right:-50%;
+      width:100%;height:100%;
+      background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      opacity:0.5;
     }
     .mock{
-      height:220px;
-      border-radius:14px;
-      border:1px dashed rgba(255,255,255,.22);
-      background:
-        radial-gradient(520px 260px at 25% 25%, rgba(77,163,255,.18), transparent 55%),
-        radial-gradient(520px 260px at 70% 65%, rgba(124,92,255,.16), transparent 55%),
-        rgba(255,255,255,.04);
+      height:200px;
+      border-radius:var(--radius);
+      border:2px dashed var(--border);
+      background:var(--surface-raised);
       display:flex; align-items:center; justify-content:center;
-      padding:14px;
+      flex-direction:column;
+      gap:12px;
+      padding:20px;
       text-align:center;
-      color:rgba(255,255,255,.78);
-      font-weight:850;
+      color:var(--text-dim);
+      font-weight:600;
+      position:relative;z-index:1;
+    }
+    .mock .placeholder-icon{
+      width:64px;height:64px;border-radius:50%;background:var(--surface);border:2px solid var(--border);
+      display:flex;align-items:center;justify-content:center;font-size:1.5rem;
     }
     .stats{
       display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:10px;
+      grid-template-columns:repeat(3, 1fr);
+      gap:12px;
+      position:relative;z-index:1;
     }
     .stat{
-      padding:12px;
-      border-radius:14px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.04);
+      padding:16px;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      background:rgba(0,212,170,0.05);
+      text-align:center;
     }
-    .stat b{display:block; font-size:15px}
-    .stat span{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+    .stat b{display:block; font-size:1.5rem; font-weight:700; color:var(--secondary)}
+    .stat span{display:block; color:var(--text-muted); font-size:0.75rem; margin-top:4px; text-transform:uppercase; letter-spacing:0.5px}
 
     /* Section headings */
     .sectionTitle{
       display:flex; align-items:flex-end; justify-content:space-between;
-      gap:12px; margin-bottom:12px;
+      gap:24px; margin-bottom:40px;
+      flex-wrap:wrap;
     }
     .sectionTitle h2{
       margin:0;
-      font-size: clamp(20px, 2.4vw, 28px);
-      letter-spacing:-.3px;
+      font-size:clamp(1.75rem, 3vw, 2.5rem);
+      font-weight:700;
+      letter-spacing:-1px;
     }
-    .sectionTitle p{margin:0; color:var(--muted); max-width: 72ch;}
+    .sectionTitle p{margin:0; color:var(--text-dim); max-width:60ch; font-size:1.05rem}
 
     /* Products grid */
     .grid3{
       display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:14px;
+      grid-template-columns:repeat(3, 1fr);
+      gap:24px;
     }
     .product{
-      padding:16px;
-      border-radius: var(--radius);
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.04);
+      padding:28px;
+      border-radius:var(--radius-lg);
+      border:1px solid var(--border);
+      background:var(--surface);
       display:flex;
       flex-direction:column;
-      gap:10px;
-      min-height: 250px;
+      gap:16px;
+      min-height:280px;
+      position:relative;
+      overflow:hidden;
     }
+    .product::before{
+      content:'';
+      position:absolute;
+      top:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg, var(--accent), var(--secondary));
+      opacity:0;
+      transition:opacity 0.3s ease;
+    }
+    .product:hover::before{opacity:1}
     .badgeRow{display:flex; gap:8px; flex-wrap:wrap}
     .badge{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:7px 10px;
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 12px;
       border-radius:999px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.04);
-      font-size:12px;
-      color:var(--muted);
-      font-weight:800;
+      border:1px solid var(--border);
+      background:var(--surface-raised);
+      font-size:0.75rem;
+      color:var(--text-muted);
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
     }
-    .badge.ok{border-color: rgba(47,212,127,.25); background: rgba(47,212,127,.10); color: rgba(220,255,236,.92);}
-    .product h3{margin:0; font-size:16px}
-    .product p{margin:0; color:var(--muted); font-size:14px}
-    .product .actions{margin-top:auto; display:flex; gap:10px; flex-wrap:wrap}
+    .badge.ok{border-color:rgba(0,212,170,0.3); background:rgba(0,212,170,0.1); color:var(--secondary)}
+    .product h3{margin:0; font-size:1.25rem; font-weight:700}
+    .product p{margin:0; color:var(--text-dim); font-size:0.95rem; line-height:1.6}
+    .product .actions{margin-top:auto; display:flex; gap:12px; flex-wrap:wrap; padding-top:16px}
 
     /* Services / process */
     .grid2{
       display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:14px;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
     }
     .feature{
-      padding:16px;
-      border-radius: var(--radius);
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.04);
+      padding:28px;
+      border-radius:var(--radius-lg);
+      border:1px solid var(--border);
+      background:var(--surface);
+      transition:all 0.3s ease;
+    }
+    .feature:hover{
+      border-color:var(--accent);
+      background:linear-gradient(180deg, var(--surface), rgba(255,107,53,0.05));
     }
     .icon{
-      width:42px; height:42px; border-radius:12px;
+      width:56px; height:56px; border-radius:var(--radius);
       display:flex; align-items:center; justify-content:center;
-      background: rgba(77,163,255,.14);
-      border:1px solid rgba(77,163,255,.25);
-      font-weight:900;
-      margin-bottom:10px;
+      background:linear-gradient(135deg, rgba(255,107,53,0.15), rgba(0,212,170,0.1));
+      border:1px solid rgba(255,107,53,0.2);
+      font-size:1.5rem;
+      margin-bottom:20px;
     }
-    .feature h3{margin:0 0 6px; font-size:16px}
-    .feature p{margin:0; color:var(--muted); font-size:14px}
+    .feature h3{margin:0 0 12px; font-size:1.2rem; font-weight:700}
+    .feature p{margin:0; color:var(--text-dim); font-size:0.95rem; line-height:1.6}
 
     /* Contact */
     .contactGrid{
       display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:14px;
+      grid-template-columns:1fr 1fr;
+      gap:32px;
     }
-    .form{padding:16px}
-    label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+    .form{padding:32px}
+    label{display:block; font-size:0.9rem; color:var(--text-dim); margin:16px 0 8px; font-weight:500}
     input, select, textarea{
       width:100%;
-      padding:12px 12px;
-      border-radius:12px;
-      border:1px solid rgba(255,255,255,.16);
-      background: rgba(0,0,0,.18);
+      padding:14px 16px;
+      border-radius:var(--radius-sm);
+      border:1px solid var(--border);
+      background:var(--surface-raised);
       color:var(--text);
+      font-size:1rem;
+      font-family:var(--font);
       outline:none;
+      transition:border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    textarea{min-height:110px; resize:vertical}
-    .fine{color:var(--muted); font-size:12px; margin-top:10px}
-    .pillRow{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-start}
+    input:focus, select:focus, textarea:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px var(--accent-glow);
+    }
+    textarea{min-height:120px; resize:vertical}
+    .fine{color:var(--text-muted); font-size:0.85rem; margin-top:16px; line-height:1.5}
+    .pillRow{display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-start; margin-top:20px}
     .pill{
       display:inline-flex; gap:8px; align-items:center;
-      padding:8px 10px;
-      border-radius:999px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.04);
-      font-size:13px;
-      color:var(--muted);
+      padding:10px 16px;
+      border-radius:var(--radius-sm);
+      border:1px solid var(--border);
+      background:var(--surface-raised);
+      font-size:0.9rem;
+      color:var(--text-dim);
     }
+    .pill:hover{color:var(--text); border-color:var(--text-dim)}
 
     /* Footer */
     footer{
-      padding:24px 0 40px;
-      border-top:1px solid var(--line);
-      margin-top:18px;
-      color:var(--muted);
+      padding:48px 0;
+      border-top:1px solid var(--border);
+      margin-top:48px;
+      background:var(--bg-alt);
     }
     .foot{
       display:flex; align-items:flex-start; justify-content:space-between;
-      gap:14px; flex-wrap:wrap;
+      gap:32px; flex-wrap:wrap;
     }
 
-    @media (max-width: 920px){
+    @media (max-width: 1024px){
       .heroGrid{grid-template-columns:1fr}
-      .grid3{grid-template-columns:1fr}
+      .grid3{grid-template-columns:repeat(2, 1fr)}
       .grid2{grid-template-columns:1fr}
       .contactGrid{grid-template-columns:1fr}
-      .stats{grid-template-columns: repeat(3, 1fr)}
+      .stats{grid-template-columns:repeat(3, 1fr)}
     }
-    @media (max-width: 520px){
+    @media (max-width: 640px){
+      .grid3{grid-template-columns:1fr}
+      .nav{flex-direction:column; align-items:flex-start; gap:16px}
+      .navlinks{justify-content:flex-start; width:100%}
+      .navlinks a{padding:8px 12px}
       .stats{grid-template-columns:1fr}
-      .nav{flex-direction:column; align-items:flex-start}
-      .navlinks{justify-content:flex-start}
+      .hero{padding:120px 0 40px}
+      h1{letter-spacing:-1px}
+      .ctaRow{flex-direction:column; align-items:stretch}
+      .btn{width:100%; justify-content:center}
     }
   </style>
 </head>
@@ -329,7 +439,7 @@
     <div class="wrap">
       <div class="nav">
         <a class="brand" href="#top" aria-label="Agency landing page">
-          <span class="logo" aria-hidden="true"></span>
+          <span class="logo" aria-hidden="true">A</span>
           <span id="agencyNameTop">Apex Marketting agency</span>
         </a>
 
@@ -350,13 +460,9 @@
       <div class="wrap">
         <div class="heroGrid">
           <div>
-            <div class="kicker">🚀 Digital Marketing • Lead Generation • Growth Campaigns</div>
+            <div class="kicker"><span>⚡</span> Digital Marketing That Delivers Results</div>
             <h1>
-              We help brands grow with
-              <span style="background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;">
-                high-converting marketing
-              </span>
-              and quality leads.
+              We help brands grow with <span class="highlight">high-converting marketing</span> and quality leads.
             </h1>
 
             <p class="sub">
@@ -370,27 +476,34 @@
               <a class="btn" href="#services">See Our Services</a>
             </div>
 
-            <p class="mini">✔ Strategy • ✔ Creative • ✔ Ads • ✔ Landing pages • ✔ Conversion tracking</p>
+            <p class="mini">
+              <span>Strategy</span>
+              <span>Creative</span>
+              <span>Ads</span>
+              <span>Landing Pages</span>
+              <span>Conversion Tracking</span>
+            </p>
           </div>
 
           <div class="card heroSide">
             <div class="mock">
-              Replace with your agency banner / portfolio<br />
-              <span style="font-weight:650; opacity:.75">Logos • Results • Case studies</span>
+              <div class="placeholder-icon">📊</div>
+              <span>Your Agency Banner</span>
+              <span style="font-size:0.85rem;font-weight:400;color:var(--text-muted)">Logos • Results • Case Studies</span>
             </div>
 
             <div class="stats">
               <div class="stat">
-                <b>Lead Capture</b>
-                <span>Forms + WhatsApp CTAs</span>
+                <b>500+</b>
+                <span>Leads Generated</span>
               </div>
               <div class="stat">
-                <b>Performance Ads</b>
-                <span>Meta + Google campaigns</span>
+                <b>3x</b>
+                <span>ROI Average</span>
               </div>
               <div class="stat">
-                <b>Reporting</b>
-                <span>Tracking + dashboards</span>
+                <b>50+</b>
+                <span>Clients Served</span>
               </div>
             </div>
           </div>
@@ -412,7 +525,6 @@
             <div class="badgeRow">
               <span class="badge ok">Featured</span>
               <span class="badge">Education</span>
-              <span class="badge">Partner</span>
             </div>
             <h3>School Dynamics by MTA</h3>
             <p>School management system for fees, exams, attendance, reports, records, and communication.</p>
@@ -644,7 +756,7 @@
         <div class="foot">
           <div>
             <div class="brand" style="gap:10px;">
-              <span class="logo" aria-hidden="true"></span>
+              <span class="logo" aria-hidden="true">A</span>
               <span id="agencyNameBottom">Apex Marketting agency</span>
             </div>
             <div style="margin-top:8px; max-width:680px;">
